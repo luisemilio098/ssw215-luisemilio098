@@ -184,7 +184,6 @@ def smart_create_project():
     except ModelRefusalError:
         return jsonify({"error": "The model refused to create a project"}), 422
     except ProviderUnavailableError as e:
-        print("AI ERROR:", repr(e), "| CAUSE:", repr(e.__cause__), flush=True)
         return jsonify({"error": "The AI provider is unavailable"}), 503
 
     summary = details.summary
@@ -239,7 +238,6 @@ def start_github_import():
     except ModelRefusalError:
         return jsonify({"error": "The model refused to create a project draft"}), 422
     except ProviderUnavailableError as e:
-        print("AI ERROR:", repr(e), "| CAUSE:", repr(e.__cause__), flush=True)
         return jsonify({"error": "The AI provider is unavailable"}), 503
 
     return jsonify({"session_id": session_id, "draft": draft}), 201
@@ -262,7 +260,6 @@ def refine_github_import():
     except ModelRefusalError:
         return jsonify({"error": "The model refused to refine the project draft"}), 422
     except ProviderUnavailableError as e:
-        print("AI ERROR:", repr(e), "| CAUSE:", repr(e.__cause__), flush=True)
         return jsonify({"error": "The AI provider is unavailable"}), 503
 
     return jsonify({"draft": draft}), 200
@@ -285,7 +282,6 @@ def refine_github_import_blind():
     except ModelRefusalError:
         return jsonify({"error": "The model refused to refine the project draft"}), 422
     except ProviderUnavailableError as e:
-        print("AI ERROR:", repr(e), "| CAUSE:", repr(e.__cause__), flush=True)
         return jsonify({"error": "The AI provider is unavailable"}), 503
 
     return jsonify({"draft": draft}), 200
